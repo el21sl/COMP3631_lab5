@@ -68,12 +68,17 @@ class colourIdentifier(Node):
         blue_mask = cv2.inRange(hsv_image, hsv_blue_lower, hsv_blue_upper)
         
         red_mask = cv2.bitwise_or(redlow_mask, redhigh_mask)
-        # rg_mask = cv2.bitwise_or(red_mask, green_mask)
-        # rgb_mask = cv2.bitwise_or(rg_mask, blue_mask)
+        rg_mask = cv2.bitwise_or(red_mask, green_mask)
+        rgb_mask = cv2.bitwise_or(rg_mask, blue_mask)
 
         filtered_img_red = cv2.bitwise_and(image, image, mask=red_mask)
         filtered_img_blue = cv2.bitwise_and(image, image, mask=blue_mask)
         filtered_img_green = cv2.bitwise_and(image, image, mask=green_mask)
+        filtered_img_rgb = cv2.bitwise_and(image, image, mask=rgb_mask)
+        
+        contours, _ = cv2.findContours(filtered_img_rgb, mode=cv2.RETR_TREE, method=cv2.CHAIN_APPROX_SIMPLE)
+        c = max(contours, key=cv2.contourArea)
+        print(c)
         
         cv2.namedWindow('camera_Feed_Red',cv2.WINDOW_NORMAL) 
         cv2.imshow('camera_Feed_Red',filtered_img_red)

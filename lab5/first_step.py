@@ -46,11 +46,38 @@ class colourIdentifier(Node):
         rg_mask = cv2.bitwise_or(red_mask, green_mask)
         rgb_mask = cv2.bitwise_or(rg_mask, blue_mask)
 
-        filtered_img = cv2.bitwise_and(image, image, mask=rgb_mask)
+        filtered_img = cv2.bitwise_and(image, image, mask=red_mask)
         
-        contours, _ = cv2.findContours(filtered_img, mode=cv2.RETR_TREE, method=cv2.CHAIN_APPROX_SIMPLE)
-        c = max(contours, key=cv2.contourArea)
-        print(c)
+        # red_contours, _ = cv2.findContours(red_mask, mode=cv2.RETR_TREE, method=cv2.CHAIN_APPROX_SIMPLE)
+        # c_red = max(red_contours, key=cv2.contourArea)
+        
+        green_contours, _ = cv2.findContours(green_mask, mode=cv2.RETR_TREE, method=cv2.CHAIN_APPROX_SIMPLE)
+        c_green = max(green_contours, key=cv2.contourArea)
+        print(c_green)
+
+        # blue_contours, _ = cv2.findContours(blue_mask, mode=cv2.RETR_TREE, method=cv2.CHAIN_APPROX_SIMPLE)
+        # c_blue = max(blue_contours, key=cv2.contourArea)
+    
+        # red_flag = False
+        # green_flag = False
+        # blue_flag = False
+        
+        # if c_red[0] > c_green & c_red[0] > c_blue & red_flag == False:
+        #     red_flag = True
+        #     green_flag = False
+        #     blue_flag = False
+        #     print("closer to red\n")
+        # elif c_green[0] > c_red & c_green[0] > c_blue & green_flag == False:
+        #     green_flag = True
+        #     red_flag = False
+        #     blue_flag = False
+        #     print("closer to green\n")
+        # elif c_blue[0] > c_red & c_blue[0] > c_green & blue_flag == False:
+        #     blue_flag = True
+        #     red_flag = False
+        #     green_flag = False
+        #     print("closer to blue\n")
+        
         
         cv2.namedWindow('camera_Feed',cv2.WINDOW_NORMAL) 
         cv2.imshow('camera_Feed',filtered_img)
